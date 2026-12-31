@@ -1,0 +1,20 @@
+[package]
+name = "tinyasr-voxtype"
+version = "0.1.0"
+edition = "2024"
+description = "whisper-cli compatible stand-in backed by tinyasr, for Voxtype's [whisper] mode = \"cli\""
+license = "Apache-2.0"
+repository = "https://github.com/TheEmi/tinyasr-voxtype"
+
+[[bin]]
+name = "tinyasr-whisper-cli"
+path = "src/main.rs"
+
+[dependencies]
+tinyasr = { path = "vendor/tinyasr" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
